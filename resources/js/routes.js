@@ -1,0 +1,71 @@
+import { createWebHistory, createRouter } from 'vue-router'
+import test from './test.vue'
+import Index from './frontTemplate/Index.vue'
+import Category from './frontTemplate/Category.vue'
+import Product from './frontTemplate/Product.vue';
+import Checkout from './frontTemplate/Checkout.vue';
+import ShoppingCart from './frontTemplate/ShoppingCart.vue';
+import ShowPaymentThankyou from './frontTemplate/ShowPaymentThankyou.vue';
+import Myorders from './frontTemplate/Myorders.vue';
+import MyOrdersDetails from './frontTemplate/MyOrdersDetails.vue';
+
+
+const routes = [
+
+    {
+        name: 'Index',
+        path: '/',
+        component: Index,
+
+    },
+    {
+        name: 'Category',
+        path: '/category/:slug?',
+        component: Category,
+
+    },
+    {
+        name: 'Product',
+        path: '/product/:item_code?/:slug?',
+        component: Product,
+
+    },
+    {
+        name: 'ShoppingCart',
+        path: '/ShoppingCart',
+        component: ShoppingCart,
+
+    },
+    {
+        name: 'Checkout',
+        path: '/checkout',
+        component: Checkout,
+
+    },
+    {
+        name: 'ShowPaymentThankyou',
+        path: '/showPaymentThankyou/:status?/:transaction_id?',
+        component: ShowPaymentThankyou,
+
+    },
+    {
+        name: 'Myorders',
+        path: '/myorders',
+        component: Myorders,
+
+    },
+    {
+        name: 'MyOrdersDetails',
+        path: '/myOrdersDetails/:order_id?',
+        component: MyOrdersDetails,
+
+    }
+
+];
+
+const router = createRouter({
+    history: createWebHistory(),
+    routes,
+});
+
+export default router;
